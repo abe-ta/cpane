@@ -132,3 +132,7 @@ mkdir -p ~/.claude/skills/cpane && curl -fsSL \
 ## 注意
 
 - このサーバーは、自分の Mac からの利用だけを想定しています。`Origin` が localhost 系でない MCP リクエストは拒否します。
+
+## ライセンス
+
+MIT です。[LICENSE](LICENSE) を見てください。
