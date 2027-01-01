@@ -1,7 +1,7 @@
 name: Publish Docker image
 
-# v* タグの push で、native image を amd64 / arm64 でビルドして GHCR に push する。
-# 手動実行(workflow_dispatch)では、ブランチ名のタグ(例: main)で push する。
+# Pushing a v* tag builds the native image for amd64 / arm64 and pushes it to GHCR.
+# A manual run (workflow_dispatch) pushes with the branch name as the tag (e.g. main).
 on:
   push:
     tags: ["v*"]
@@ -16,7 +16,7 @@ jobs:
       fail-fast: true
       matrix:
         include:
-          # native-image は QEMU 上だと極端に遅いので、アーキテクチャごとにネイティブのランナーでビルドする
+          # native-image is extremely slow under QEMU, so build on a native runner per architecture
           - platform: linux/amd64
             runner: ubuntu-24.04
           - platform: linux/arm64
@@ -36,7 +36,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # タグは付けず、ダイジェストだけで push する。タグは merge ジョブで、マルチアーキテクチャのマニフェストに付ける
+      # Push by digest only, without tags. The merge job tags the multi-arch manifest
       - id: build
         uses: docker/build-push-action@v7
         with:
@@ -82,7 +82,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      # v1.2.3 のタグから、1.2.3 / 1.2 / latest を付ける。v1.2.3-rc.1 のようなプレリリースには、1.2.3-rc.1 だけを付ける(1.2 と latest は付けない)。手動実行ではブランチ名
+      # From a v1.2.3 tag: 1.2.3 / 1.2 / latest. For a pre-release such as v1.2.3-rc.1: only 1.2.3-rc.1 (no 1.2 or latest). A manual run uses the branch name
       - id: meta
         uses: docker/metadata-action@v6
         with:

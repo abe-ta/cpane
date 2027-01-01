@@ -2,20 +2,20 @@
 .git
 .gitignore
 
-# Maven ビルド成果物（コンテナ内でビルドするためローカルの target は除外）
+# Maven build output (excluded: the build runs inside the container)
 target/
 **/*.jar
 
-# ドキュメント・Markdown
+# Documents / Markdown
 *.md
 LICENSE
 
-# スクリプト・設定ファイル
+# Scripts and config files
 build.sh
 docker-compose*.yml
 .dockerignore
 
-# IDE & エディタ設定
+# IDE and editor settings
 .idea/
 .vscode/
 *.iml
@@ -23,10 +23,10 @@ docker-compose*.yml
 *.project
 .settings/
 
-# OS 固有ファイル
+# OS-specific files
 .DS_Store
 Thumbs.db
 
-# ローカル一時ファイル・ログ
+# Local temp files and logs
 *.log
 *.zip

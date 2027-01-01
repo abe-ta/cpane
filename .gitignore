@@ -1,4 +1,4 @@
-# Maven ビルド成果物
+# Maven build output
 target/
 pom.xml.tag
 pom.xml.releaseBackup
@@ -10,14 +10,14 @@ buildNumber.properties
 .mvn/timing.properties
 .mvn/wrapper/maven-wrapper.jar
 
-# GraalVM Native Image 一時ファイル
+# GraalVM Native Image temp files
 *.build_artifacts.txt
 native-image-diagnostics/
 
-# アプリケーションログ
+# Application logs
 *.log
 
-# macOS 固有ファイル
+# macOS-specific files
 .DS_Store
 .AppleDouble
 .LSOverride
@@ -50,9 +50,9 @@ bin/
 /nbproject/netbeans-targets.xml
 /nbproject/build-impl.xml
 
-# Docker / Compose ローカルオーバーライド
+# Docker / Compose local overrides
 docker-compose.override.yml
 
-# アーカイブファイル
+# Archive files
 *.zip
 *.tar.gz

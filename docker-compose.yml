@@ -18,6 +18,6 @@ services:
     restart: unless-stopped
 
 volumes:
-  # README の docker run と共有するため、compose の管理外(external)にする。無ければ build.sh up が作る
+  # Shared with the README's docker run, so it is external (not managed by compose). build.sh up creates it if missing
   cpane-data:
     external: true

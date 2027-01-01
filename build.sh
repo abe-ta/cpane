@@ -9,16 +9,16 @@ usage() {
 Usage: ./build.sh [command]
 
 Commands:
-  jar            Maven で通常の JAR をビルドします (target/${APP_NAME}.jar)
-  native         GraalVM でネイティブバイナリをビルド (ローカル未対応時は Docker へ自動フォールバック)
-  run-jar        JAR を起動します
-  run-native     ローカルビルドしたネイティブバイナリを起動します
-  docker-jvm     JVM 版の軽量 Docker イメージをビルドします
-  docker-native  マルチステージで GraalVM Native Docker イメージをビルドします
-  up             docker compose でバックグラウンド起動します
-  stop           コンテナを停止します (コンテナは残る。保存データも残る)
-  down           コンテナとネットワークを削除します (保存データのボリュームは残る)
-  test-push      起動中のダッシュボードにテスト用データを送信します (引数: タスク ID)
+  jar            Build a plain JAR with Maven (target/${APP_NAME}.jar)
+  native         Build a GraalVM native binary (falls back to Docker if the host can't)
+  run-jar        Run the JAR
+  run-native     Run the locally built native binary
+  docker-jvm     Build the lightweight JVM Docker image
+  docker-native  Build the GraalVM native Docker image (multi-stage)
+  up             Start in the background with docker compose
+  stop           Stop the container (the container and saved data are kept)
+  down           Remove the container and network (the data volume is kept)
+  test-push      Send sample data to the running dashboard (argument: task ID)
 EOHELP
 }
 
@@ -32,7 +32,7 @@ case "$cmd" in
         ;;
     native)
         echo "⚡ Building GraalVM Native Executable..."
-        # 現在の JDK (JAVA_HOME) が実際に GraalVM かつビルドが成功するか検証
+        # Check that the current JDK (JAVA_HOME) is really GraalVM and the build succeeds
         if java -version 2>&1 | grep -qi "GraalVM" && mvn clean package -Pnative-image -DskipTests; then
             echo "✅ Built native binary on host: ./target/${APP_NAME}"
         else
@@ -65,7 +65,7 @@ case "$cmd" in
         echo "✅ Built image: ${APP_NAME}:native"
         ;;
     up)
-        # docker-compose.yml では external なので、先に作っておく(既にあれば何もしない)
+        # The volume is external in docker-compose.yml, so create it first (no-op if it exists)
         docker volume inspect cpane-data >/dev/null 2>&1 || docker volume create cpane-data >/dev/null
         docker compose up -d --build
         echo "🚀 Dashboard is running at http://localhost:${PORT}"
@@ -75,7 +75,7 @@ case "$cmd" in
         echo "🛑 Dashboard stopped (container and saved data are kept). Start again with: ./build.sh up"
         ;;
     down)
-        # -v は付けない: 名前付きボリューム (cpane-data) の保存データを消さないため
+        # No -v: keep the saved data in the named volume (cpane-data)
         docker compose down
         echo "🧹 Container and network removed (saved data volume 'cpane-data' is kept)."
         ;;
@@ -85,16 +85,16 @@ case "$cmd" in
         curl -s -X POST "http://localhost:${PORT}/api/tasks/${TASK}" \
              -H "Content-Type: application/json" \
              -d '{
-               "title": "サンプルタスク",
-               "purpose": "ダッシュボードの表示を確かめるための、サンプルのデータ",
-               "summary": "サンプルのタスクです。目的・進捗サマリ・TODO・メモが、画面にどう出るかを確認できます",
+               "title": "Sample task",
+               "purpose": "Sample data for checking how the dashboard renders",
+               "summary": "A sample task. See how the purpose, summary, TODOs and memories appear on screen",
                "todos": [
-                 {"todo": "完了した TODO の例", "status": "done"},
-                 {"todo": "取り消した TODO の例", "status": "cancelled"},
-                 {"todo": "未了の TODO の例", "status": "pending"}
+                 {"todo": "Example of a done TODO", "status": "done"},
+                 {"todo": "Example of a cancelled TODO", "status": "cancelled"},
+                 {"todo": "Example of a pending TODO", "status": "pending"}
                ],
                "memories": [
-                 "前提や留意事項のメモの例"
+                 "Example of a note about assumptions or constraints"
                ]
              }'
         echo -e "\n✅ Pushed! Check http://localhost:${PORT}/tasks/${TASK}"
