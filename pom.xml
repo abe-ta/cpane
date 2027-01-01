@@ -95,7 +95,9 @@
                             <buildArgs>
                                 <buildArg>--no-fallback</buildArg>
                                 <buildArg>${native.optimize}</buildArg>
-                                <buildArg>-march=native</buildArg>
+                                <!-- The image is distributed: build for any CPU of the architecture, not the build machine (-march=native
+                                     made the arm64 image fail to start on CPUs without SVE2). -->
+                                <buildArg>-march=compatibility</buildArg>
                             </buildArgs>
                         </configuration>
                     </plugin>
