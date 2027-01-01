@@ -379,11 +379,11 @@ public class CPane {
         <body class="p-4 font-sans text-sm">
             <div class="space-y-5">
                 <div class="border-b border-gray-800 pb-3">
-                    <a href="/tasks" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">← タスク一覧</a>
+                    <a href="/tasks" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">← Tasks</a>
                     <h1 class="text-sm font-bold text-white flex items-center gap-1.5 mt-1"><span>📑</span> TEMPLATES</h1>
                 </div>
                 <ul id="template-list" class="space-y-3"></ul>
-                <p id="empty" class="text-xs text-gray-600 hidden">テンプレートはまだありません。Claude Code に save_template で登録してもらってください。</p>
+                <p id="empty" class="text-xs text-gray-600 hidden">No templates yet. Ask Claude Code to register one with save_template.</p>
             </div>
 
             <script>
@@ -443,16 +443,16 @@ public class CPane {
             <div class="space-y-5">
                 <div class="flex items-center justify-between border-b border-gray-800 pb-3">
                     <h1 class="text-sm font-bold text-white flex items-center gap-1.5"><span>🗂️</span> TASKS</h1>
-                    <a href="/templates" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">テンプレート</a>
+                    <a href="/templates" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">Templates</a>
                     <span class="text-xs text-green-500 font-mono" id="status-badge">● LIVE</span>
                 </div>
                 <section>
-                    <h2 class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">🔥 稼働中 <span id="active-count" class="font-mono"></span></h2>
+                    <h2 class="text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">🔥 Active <span id="active-count" class="font-mono"></span></h2>
                     <ul id="active-list" class="space-y-2"></ul>
-                    <p id="active-empty" class="text-xs text-gray-600 hidden">稼働中のタスクはありません</p>
+                    <p id="active-empty" class="text-xs text-gray-600 hidden">No active tasks</p>
                 </section>
                 <details id="done-section">
-                    <summary class="cursor-pointer text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">✅ 完了 <span id="done-count" class="font-mono"></span></summary>
+                    <summary class="cursor-pointer text-[11px] font-semibold text-gray-400 uppercase tracking-wider mb-2">✅ Done <span id="done-count" class="font-mono"></span></summary>
                     <ul id="done-list" class="space-y-2 mt-2"></ul>
                 </details>
             </div>
@@ -462,10 +462,10 @@ public class CPane {
 
                 function ago(iso) {
                     const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-                    if (sec < 60) return 'たった今';
-                    if (sec < 3600) return Math.floor(sec / 60) + ' 分前';
-                    if (sec < 86400) return Math.floor(sec / 3600) + ' 時間前';
-                    return Math.floor(sec / 86400) + ' 日前';
+                    if (sec < 60) return 'just now';
+                    if (sec < 3600) return Math.floor(sec / 60) + ' min ago';
+                    if (sec < 86400) return Math.floor(sec / 3600) + ' h ago';
+                    return Math.floor(sec / 86400) + ' d ago';
                 }
 
                 function row(t) {
@@ -555,7 +555,7 @@ public class CPane {
             <div class="space-y-5">
                 <div class="flex items-center justify-between border-b border-gray-800 pb-3">
                     <div>
-                        <a href="/tasks" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">← タスク一覧</a>
+                        <a href="/tasks" class="text-[11px] text-blue-400 hover:text-blue-300 font-mono">← Tasks</a>
                         <h1 class="text-sm font-bold text-white flex items-center gap-1.5 mt-1">
                             <span id="title-text">...</span>
                         </h1>
@@ -600,14 +600,14 @@ public class CPane {
                 let updatedAt = null;
                 function ago(iso) {
                     const sec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
-                    if (sec < 60) return 'たった今';
-                    if (sec < 3600) return Math.floor(sec / 60) + ' 分前';
-                    if (sec < 86400) return Math.floor(sec / 3600) + ' 時間前';
-                    return Math.floor(sec / 86400) + ' 日前';
+                    if (sec < 60) return 'just now';
+                    if (sec < 3600) return Math.floor(sec / 60) + ' min ago';
+                    if (sec < 86400) return Math.floor(sec / 3600) + ' h ago';
+                    return Math.floor(sec / 86400) + ' d ago';
                 }
                 function renderUpdated() {
                     document.getElementById('updated-label').innerText = updatedAt
-                        ? '更新 ' + new Date(updatedAt).toLocaleTimeString('ja-JP') + '(' + ago(updatedAt) + ')'
+                        ? 'Updated ' + new Date(updatedAt).toLocaleTimeString() + ' (' + ago(updatedAt) + ')'
                         : '';
                 }
                 setInterval(renderUpdated, 30000);
