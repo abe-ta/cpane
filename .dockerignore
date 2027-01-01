@@ -1,0 +1,32 @@
+# Git
+.git
+.gitignore
+
+# Maven ビルド成果物（コンテナ内でビルドするためローカルの target は除外）
+target/
+**/*.jar
+
+# ドキュメント・Markdown
+*.md
+LICENSE
+
+# スクリプト・設定ファイル
+build.sh
+docker-compose*.yml
+.dockerignore
+
+# IDE & エディタ設定
+.idea/
+.vscode/
+*.iml
+*.classpath
+*.project
+.settings/
+
+# OS 固有ファイル
+.DS_Store
+Thumbs.db
+
+# ローカル一時ファイル・ログ
+*.log
+*.zip

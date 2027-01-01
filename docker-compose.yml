@@ -1,0 +1,23 @@
+services:
+  cpane:
+    build:
+      context: .
+      dockerfile: Dockerfile.native
+      args:
+        # -Ob: quick build for development. For a release build: NATIVE_OPT=-O2 ./build.sh up
+        NATIVE_OPT: ${NATIVE_OPT:--Ob}
+    image: cpane:latest
+    container_name: cpane
+    ports:
+      - "8765:8765"
+    environment:
+      - PORT=8765
+      - CPANE_DATA_DIR=/data
+    volumes:
+      - cpane-data:/data
+    restart: unless-stopped
+
+volumes:
+  # README の docker run と共有するため、compose の管理外(external)にする。無ければ build.sh up が作る
+  cpane-data:
+    external: true

@@ -1,0 +1,10 @@
+{
+  "Profiles": [
+    {
+      "Name": "CPane Browser",
+      "Guid": "cpane-dashboard-browser-profile",
+      "Custom Command": "Browser",
+      "Initial URL": "http://localhost:8765/tasks"
+    }
+  ]
+}

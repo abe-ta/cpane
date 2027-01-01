@@ -1,0 +1,22 @@
+FROM ghcr.io/graalvm/native-image-community:21-ol9 AS builder
+
+RUN microdnf install -y maven findutils && microdnf clean all
+
+# -O2 (release) or -Ob (quick build, faster to build but slower at runtime)
+ARG NATIVE_OPT=-O2
+
+WORKDIR /build
+COPY pom.xml .
+COPY src ./src
+# The cache mount keeps ~/.m2 across builds, so dependencies and plugins are downloaded only once.
+RUN --mount=type=cache,target=/root/.m2 \
+    mvn package -Pnative-image -DskipTests -B -Dnative.optimize=${NATIVE_OPT}
+
+FROM debian:bookworm-slim
+WORKDIR /app
+COPY --from=builder /build/target/cpane /app/cpane
+
+EXPOSE 8765
+ENV PORT=8765
+
+ENTRYPOINT ["/app/cpane"]
