@@ -9,7 +9,7 @@ services:
     image: cpane:latest
     container_name: cpane
     ports:
-      - "8765:8765"
+      - "127.0.0.1:8765:8765"
     environment:
       - PORT=8765
       - CPANE_DATA_DIR=/data
